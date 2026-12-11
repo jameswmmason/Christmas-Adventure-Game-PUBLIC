@@ -511,14 +511,14 @@ function buildDays12(){const L={name:'The 12 Days of Christmas',theme:'days12',g
  day();[[130,235,70],[210,180,70],[130,125,70],[210,70,80]].forEach(([a,y,w])=>{P(a,y,w,16);C(a+w/2,y-30)});L.poles.push([x+302,70]);L.ptree=x+205;
  F('partridge',262,"Hello Elwyn! I'm the partridge in the pear tree!",70);x+=520;
  // 2 – two turtle doves
- day();C(60,270);{const g=gap(140,420);L.fl.push([g+10,g+170,90,.8,{k:'dove',hy:270,amp:5,hs:2,ph:0}]);L.fl.push([g+200,g+320,90,.8,{k:'dove',hy:270,amp:5,hs:2,ph:1.6}]);L.canes.push([g+95,230],[g+300,230])}
- F('dove',650,"Coo coo! We're the two turtle doves! Hop on our clouds!");x+=760;
+ day();C(60,270);{const g=gap(140,420);L.fl.push([g+10,g+300,110,.85,{k:'dove',hy:270,amp:5,hs:2,ph:0,two:1}]);L.canes.push([g+120,228],[g+300,228])}
+ x+=760;
  // 3 – three French hens
  day();[[100,255,90],[230,212,90],[360,170,110],[510,212,90],[640,255,90]].forEach(([a,y,w])=>{P(a,y,w,24);C(a+w/2,y-32)});
  D('hen',125,255);D('hen',255,212);F('hen',440,"Bonjour Elwyn! We're the three French hens!",170);tr(780,1.1);x+=820;
  // 4 – four calling birds
- day();[[100,255],[230,215],[360,180],[490,150]].forEach(([a,y],i)=>{L.fl.push([x+a,x+a+60,80,.9,{k:'cbird',hy:y,amp:4,hs:2.4,ph:i,c:i}]);C(a+70,y-36)});
- P(640,150,120,1);C(670,118);C(730,118);F('cbird',700,"Tweet tweet! We're the four calling birds! Thanks for the ride!",150);L.slides.push(['c',x+766,148,x+940,300]);C(920,270);x+=1000;
+ day();[[150,255],[300,210],[450,168]].forEach(([a,y],i)=>{L.fl.push([x+a,x+a+60,80,.9,{k:'cbird',hy:y,amp:4,hs:2.4,ph:i,c:i}]);C(a+70,y-36)});
+ P(640,150,120,1);C(670,118);C(730,118);F('cbird',700,"Tweet tweet! I'm the fourth calling bird! Thanks for riding with my friends!",150);L.slides.push(['c',x+766,148,x+940,300]);C(920,270);x+=1000;
  // 5 – five gold rings
  day();for(let i=0;i<5;i++){const rx=130+i*120,ry=i%2?222:238;L.rings.push([x+rx,ry]);C(rx,ry)}F('robin',760,"Five go-old rings! Did you jump through them all?");x+=860;
  // 6 – six geese a-laying
@@ -577,7 +577,7 @@ function swanD(x,y,s,f){cx.save();cx.translate(x,y);cx.scale(s*f,s);ell(0,-8,26,
 function birdD(x,y,col,flap,cr){ell(x,y,13,9,col);circ(x-10,y-6,7,col);tri(x-17,y-7,x-17,y-4,x-23,y-5.5,'#ffb020');circ(x-11,y-8,1.4,'#111');if(cr)tri(x-14,y-12,x-8,y-12,x-11,y-17,cr);cx.save();cx.translate(x+2,y-4);cx.rotate(-.4-flap*.8);ell(0,-8,6,11,col);cx.restore();tri(x+12,y-2,x+22,y-6,x+20,y+3,col)}
 function cloudP(x,y,w){for(let i=0;i<=w;i+=w/4)circ(x+i,y+6,10,'#fff');rr(x-4,y,w+8,14,7,'#fff');rr(x,y+9,w,5,2,'rgba(180,210,240,.6)')}
 function xFloe(x,y,w,f){if(f.k==='swan'){swanD(x+w/2,y+12,1.25,1);return 1}
- if(f.k==='dove'||f.k==='cbird'){const fl=Math.sin(T*10+(f.ph||0)),c=f.k==='dove'?'#f4f2ee':['#3a5ad6','#e2552d','#2fa86a','#8a4fd0'][f.c||0];cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=1.2;line(x+10,y,x+w*.3,y-30);line(x+w-10,y,x+w*.7,y-30);birdD(x+w*.3,y-36,c,fl,0);birdD(x+w*.72,y-38,c,-fl,0);cloudP(x,y-2,w);return 1}return 0}
+ if(f.k==='dove'||f.k==='cbird'){const fl=Math.sin(T*10+(f.ph||0)),c=f.k==='dove'?'#f4f2ee':['#3a5ad6','#e2552d','#2fa86a','#8a4fd0'][f.c||0];cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=1.2;if(f.two){line(x+10,y,x+w*.3,y-30);line(x+w-10,y,x+w*.7,y-30);birdD(x+w*.3,y-36,c,fl,0);birdD(x+w*.72,y-38,c,-fl,0)}else{line(x+10,y,x+w*.5,y-30);line(x+w-10,y,x+w*.5,y-30);birdD(x+w*.5,y-36,c,fl,0)}cloudP(x,y-2,w);return 1}return 0}
 function xPlat(p,x){if(p.k===24){rr(x,p.y-3,p.w,22,4,'#e8c25a');cx.strokeStyle='#c49a2a';cx.lineWidth=1.4;for(let i=6;i<p.w;i+=7)line(x+i,p.y,x+i-3,p.y+17);rr(x,p.y+5,p.w,3,0,'#a8701e');rr(x,p.y+13,p.w,3,0,'#a8701e');rr(x-2,p.y-6,p.w+4,6,3,'#fff');return 1}
  if(p.k===25){const yy=p.y+Math.sin(T*2+p.x)*1.2;ell(x+p.w/2,yy+10,p.w/2,15,'#fffaf0');ell(x+p.w/2,yy+12,p.w/2-3,11,'#f4ead6');ell(x+p.w/2-7,yy+2,5,7,'rgba(255,255,255,.9)');if(hash(p.x)<.4)for(let i=0;i<3;i++)circ(x+10+i*12,yy+14,2,'#d8b888');return 1}
  if(p.k===26){rr(x,p.y-3,p.w,16,4,'#2a1f5a');rr(x,p.y-3,p.w,4,2,'#ffd34d');for(let i=8;i<p.w-4;i+=14){const on=Math.sin(T*4+i+p.x)>0;circ(x+i,p.y+7,2.4,on?BC[(i/14|0)%6]:'rgba(255,255,255,.35)')}return 1}return 0}
