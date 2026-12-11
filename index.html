@@ -1842,7 +1842,7 @@ function gpOv(){const ovs=[...document.querySelectorAll('.ov,#sndp')].filter(o=>
 function gpBtns(o){return [...o.querySelectorAll('button,input')].filter(b=>!b.disabled&&b.getClientRects().length>0&&!b.closest('[hidden]'))}
 function gpMove(d){const o=gpOv();if(!o)return;const bs=gpBtns(o);if(!bs.length)return;let i=bs.indexOf(document.activeElement);if(i<0)i=d>0?-1:0;i=(i+d+bs.length)%bs.length;document.querySelectorAll('.gpf').forEach(b=>b.classList.remove('gpf'));bs[i].classList.add('gpf');try{bs[i].focus({preventScroll:false});bs[i].scrollIntoView({block:'nearest'})}catch(e){}}
 function gpBack(){const o=gpOv();if(!o)return false;const b=gpBtns(o).find(b=>/close|cancel|^pno$|back|no$/i.test(b.id)||/^(cancel|close|back|no)\b/i.test(b.textContent.trim()));if(b){b.click();return true}return false}
-function pollPad(){let g=null;try{const ps=navigator.getGamepads?navigator.getGamepads():[];for(const q of ps)if(q&&q.connected){g=q;break}}catch(e){}if(!g)return;
+function pollPad(){let g=null;try{const ps=navigator.getGamepads?navigator.getGamepads():[];for(const q of ps)if(q&&q.connected){g=q;break}}catch(e){}if(!g)return;if(g.buttons.some(b=>b.pressed))gpHello();
  const bt=i=>!!(g.buttons[i]&&g.buttons[i].pressed),ax=g.axes[0]||0,ay=g.axes[1]||0,pr=i=>bt(i)&&!GPB[i],now=performance.now();
  const L=bt(14)||ax<-.45,R=bt(15)||ax>.45,U=bt(12)||ay<-.6,D=bt(13)||ay>.6;
  const o=gpOv();
@@ -1854,7 +1854,16 @@ function pollPad(){let g=null;try{const ps=navigator.getGamepads?navigator.getGa
  else{const n={l:L,r:R,j:bt(0),w:bt(2)||bt(3)};if(n.l!==GP.l||n.r!==GP.r||n.j!==GP.j||n.w!==GP.w){Object.assign(GP,n);sync()}
   if(pr(9)){try{$('home').click()}catch(e){}}}
  GPB=g.buttons.map(b=>b.pressed)}
-addEventListener('gamepadconnected',()=>{try{ac()}catch(e){}});
+function gpToast(t){let d=$('gpt');if(!d){d=document.createElement('div');d.id='gpt';d.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;background:rgba(23,64,107,.92);color:#fff;font:800 15px "Baloo 2",sans-serif;padding:6px 14px;border-radius:14px;pointer-events:none;transition:opacity .4s';document.body.appendChild(d)}d.textContent=t;d.style.opacity=1;clearTimeout(d._t);d._t=setTimeout(()=>d.style.opacity=0,2500)}
+let GPSEEN=0;function gpHello(){if(!GPSEEN){GPSEEN=1;gpToast('🎮 Controller connected')}}
+addEventListener('gamepadconnected',()=>{try{ac()}catch(e){}gpHello()});
+/* Xbox Edge may send the controller as "Gamepad…" keys instead */
+const GK={GamepadA:'A',GamepadB:'B',GamepadX:'X',GamepadY:'X',GamepadMenu:'M',GamepadView:'M',GamepadDPadLeft:'L',GamepadDPadRight:'R',GamepadDPadUp:'U',GamepadDPadDown:'D',GamepadLeftThumbstickLeft:'L',GamepadLeftThumbstickRight:'R',GamepadLeftThumbstickUp:'U',GamepadLeftThumbstickDown:'D'};
+const GKH={};
+addEventListener('keydown',e=>{const g=GK[e.key];if(!g)return;e.preventDefault();gpHello();const rep2=GKH[g];GKH[g]=1;const o=gpOv();
+ if(o||state!=='play'){if(g==='L'||g==='U')gpMove(-1);else if(g==='R'||g==='D')gpMove(1);else if(!rep2&&g==='A'){const a=document.activeElement;if(a&&a.classList.contains('gpf')&&o&&o.contains(a))a.click();else gpMove(1)}else if(!rep2&&g==='B')gpBack()}
+ else{if(g==='L')kb.l=true;else if(g==='R')kb.r=true;else if(g==='A')kb.j=true;else if(g==='X')kb.w=true;else if(g==='M'&&!rep2){try{$('home').click()}catch(e){}}sync()}},true);
+addEventListener('keyup',e=>{const g=GK[e.key];if(!g)return;e.preventDefault();GKH[g]=0;if(g==='L')kb.l=false;else if(g==='R')kb.r=false;else if(g==='A')kb.j=false;else if(g==='X')kb.w=false;sync()},true);
 const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'j',Space:'j',KeyW:'j',KeyH:'w',Enter:'w'};
 addEventListener('keydown',e=>{const k=KM[e.code];if(k&&state==='play'){e.preventDefault();kb[k]=true;sync()}});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k){kb[k]=false;sync()}});
