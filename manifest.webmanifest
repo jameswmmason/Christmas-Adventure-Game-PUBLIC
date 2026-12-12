@@ -1,0 +1,16 @@
+{
+  "name": "Elwyn's Christmas Adventure",
+  "short_name": "Elwyn's Adventure",
+  "description": "A Christmas platform game for little ones.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#bfe3f7",
+  "theme_color": "#17406b",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
