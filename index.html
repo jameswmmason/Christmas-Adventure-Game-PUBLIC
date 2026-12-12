@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Elwyn's Christmas Adventure (version 19)</title>
+<title>Elwyn's Christmas Adventure (version 20)</title>
 <meta name="claude:search" content="A side-scrolling Christmas platform game for young children, played on a phone, tablet, computer or with a game controller. You run and jump as an elf, a dog or a cat through 43 snowy, sweet and festive levels, collecting candy canes and waving hello to friendly characters. Bonus levels include a New Year's Eve fireworks tour of cities and a 12 Days of Christmas song level, plus holiday levels with giant teeth to brush, a circus, an aeroplane flight to a sunny island and a water park with slides, pools and a lift. Four difficulty settings, from always-rescued to one life with a friendly polar bear giving chase. A race mode lets you race the pets to the finish for cups, medals and best times. Bright cartoon art with big touch buttons, like a gentle Mario-style platformer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,7 +131,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 19</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 20</p>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="jar" aria-label="Treat jar"></button><button id="meBtn" class="mebtn">✏️ Change your elf</button><button id="whoBtn" class="mebtn">👥 Change player</button><button id="raceBtn" class="mebtn racebtn">🏁 Race mode</button></div><div id="playAs"></div><div id="jarp" hidden></div>
 <p style="margin:4px auto 8px">Collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div>
@@ -730,8 +730,11 @@ function cannonStep(dt,a){a.t+=dt;E.pose=null;E.vx=0;E.x=CR.cx;E.y=GY-26;E.hide=
  if(Math.random()<dt*30)P.push({x:CR.cx-26,y:GY-20,vx:(Math.random()-.5)*60,vy:-60-Math.random()*60,g:200,t:.35,l:.35,c:Math.random()<.5?'#ffd34d':'#ff8a1f',r:1.8});
  if(a.t>1.1){E.att=null;E.hide=false;E.x=CR.cx+40;E.y=GY-58;E.vx=430;E.vy=-760;E.on=false;E.lg=-9;E.free=T+1.5;E.nb=T+4;E.sy=E.y;toneCh='e';tone(110,.35,'sine',.09,50);tone(900,.25,'triangle',.02,1400,.05);burst(CR.cx+44,GY-60,['#ff4fd8','#ffd34d','#5ad1ff','#7cff6b','#fff'],40,220,200,1.4);say(E,'Wheeeee!',1.6)}}
 const SHY=326;
-function netBounce(g){E.y=SHY;E.vy=-860;E.vx*=.6;E.on=false;E.lg=-9;E.nb=T+3;E.sy=E.y;const tm=CR&&CR.teams.find(q=>q.g===g);if(tm){tm.boing=T;tm.bounced=1}toneCh='e';tone(220,.3,'sine',.08,520);if(CR&&!CR.said){CR.said=1;say(E,'Boing!',1.2)}}
-function teamStep(dt){for(const tm of CR.teams){const g=tm.g,over=E.x>g.a&&E.x<g.b&&!E.on,tx=over?Math.max(g.a+52,Math.min(g.b-52,E.x)):g.a+52,d=tx-tm.x,sp=over?360:170;tm.run=Math.abs(d)>3;if(tm.run){tm.x+=Math.sign(d)*Math.min(Math.abs(d),sp*dt);tm.dir=Math.sign(d);tm.ph+=dt*16}
+const trK=()=>({little:1,elf:.62,big:.48,grown:.38})[(typeof DF!=='undefined'&&DF.d)||'little']||1;
+const trS=()=>({little:1,elf:.5,big:.2,grown:0})[(typeof DF!=='undefined'&&DF.d)||'little']??1;
+function clownMiss(){const d=(typeof DF!=='undefined'&&DF.d)||'little';return d==='grown'?true:d==='big'?Math.random()<2/3:d==='elf'?Math.random()<1/3:false}
+function netBounce(g){{const t0=CR&&CR.teams.find(q=>q.g===g);if(t0)t0.dec=0}E.y=SHY;E.vy=-860;E.vx*=.6;E.on=false;E.lg=-9;E.nb=T+3;E.sy=E.y;const tm=CR&&CR.teams.find(q=>q.g===g);if(tm){tm.boing=T;tm.bounced=1}toneCh='e';tone(220,.3,'sine',.08,520);if(CR&&!CR.said){CR.said=1;say(E,'Boing!',1.2)}}
+function teamStep(dt){for(const tm of CR.teams){const g=tm.g,over=E.x>g.a&&E.x<g.b&&!E.on&&!RACE;if(E.on)tm.dec=0;if(over&&!tm.dec&&E.vy>0){tm.dec=1;tm.miss=clownMiss()}const dodge=over&&tm.miss&&DF.d==='grown'&&E.y>SHY-170;let tx=over?Math.max(g.a+52,Math.min(g.b-52,E.x)):g.a+52;if(dodge)tx=E.x-g.a>(g.b-g.a)/2?g.a+52:g.b-52;const d=tx-tm.x,sp=over?(tm.miss&&!dodge&&DF.d!=='grown'?120:360):170;tm.run=Math.abs(d)>3;if(tm.run){tm.x+=Math.sign(d)*Math.min(Math.abs(d),sp*dt);tm.dir=Math.sign(d);tm.ph+=dt*16}
   if(tm.bounced&&E.on&&!(E.x>g.a&&E.x<g.b)){tm.bounced=0;tm.say=T}}}
 function clownRun(x,y,ph,c,run,arm){const lg2=run?Math.sin(ph)*.7:0;cx.save();cx.translate(x,y);cx.scale(.56,.56);
  for(const[s,o]of[[1,lg2],[-1,-lg2]]){cx.save();cx.translate(s*4,-26);cx.rotate(o);rr(-3.5,0,7,22,3,c[1]);ell(4,23,9,4.5,'#e2283a');cx.restore()}
@@ -3054,13 +3057,13 @@ function step(dt){T+=dt;petsStep(dt);raceStep(dt);s2Step(dt);tgtStep(dt);decoSte
    if(!E.on){
     for(const p of POLES)if(T>E.pcd&&Math.abs(E.x-p.x)<14&&E.y>p.top&&E.y<GY-6&&E.vy>-60){E.att={k:'pole',p};E.vx=E.vy=0;sfx.slide();break}
     if(!E.att&&T>E.bcd)for(const b of BARS)if(E.x>b.x1+8&&E.x<b.x2-8&&Math.abs(E.y-41.7-b.y)<12){E.att={k:'bars',b};E.vx=E.vy=0;tone(600,.1,'triangle',.1,800);break}
-    if(!E.att&&E.lastSw&&E.lastSw.tr&&T-E.lastT<1.2){const ls=E.lastSw,d=Math.sign(E.vx)||E.dir,nx=SWS.find(q=>q!==ls&&q.tr&&(q.ax-ls.ax)*d>0&&Math.abs(q.ax-ls.ax)<420);if(nx){const dx=nx.x-E.x,dy=nx.y+42-E.y;E.vx+=(dx*3.2-E.vx)*Math.min(1,dt*3);if(dy<0||T-E.lastT>.35)E.vy+=(dy*5-E.vy)*Math.min(1,dt*2.2)}}
-    if(!E.att&&T>E.scd)for(const sw of SWS)if(!(sw===E.lastSw&&T-E.lastT<.8)&&Math.hypot(E.x-sw.x,E.y-42-sw.y)<(sw.tr?(T-E.lastT<1.6?70:44):30)){E.att={k:'swing',s:sw};E.gx0=E.x;E.gy0=E.y;E.gT=T;E.vx=E.vy=0;sfx.hi();break}}
+    if(!E.att&&trS()>0&&E.lastSw&&E.lastSw.tr&&T-E.lastT<1.2*trS()){const ls=E.lastSw,d=Math.sign(E.vx)||E.dir,nx=SWS.find(q=>q!==ls&&q.tr&&(q.ax-ls.ax)*d>0&&Math.abs(q.ax-ls.ax)<420);if(nx){const dx=nx.x-E.x,dy=nx.y+42-E.y;E.vx+=(dx*3.2-E.vx)*Math.min(1,dt*3*trS());if(dy<0||T-E.lastT>.35)E.vy+=(dy*5-E.vy)*Math.min(1,dt*2.2*trS())}}
+    if(!E.att&&T>E.scd)for(const sw of SWS)if(!(sw===E.lastSw&&T-E.lastT<.8)&&Math.hypot(E.x-sw.x,E.y-42-sw.y)<(sw.tr?(T-E.lastT<1.6?70:44)*trK():30)){E.att={k:'swing',s:sw};E.gx0=E.x;E.gy0=E.y;E.gT=T;E.vx=E.vy=0;sfx.hi();break}}
    if(!E.att)for(const sl of SL){const p=sl.pts[0];if(E.dir===Math.sign(sl.pts[1][0]-p[0])&&Math.abs(E.x-p[0])<12&&Math.abs(E.y-p[1])<14){E.att={k:'slide',s:sl,d:0,v:90};E.on=false;say(E,'Wheee!',1.4);sfx.slide();break}}
    if(E.on)E.sy=E.y;
    if(E.on&&Math.abs(E.vx)<12&&!ax)E.st+=dt;else E.st=0;
    if(E.on&&Math.abs(E.vx)>12)E.walk+=dt*Math.abs(E.vx)/(TH.slip?34:14);if(TH.slip&&E.on&&state==='play'&&Math.abs(E.vx)>70&&(ax&&Math.sign(ax)!==Math.sign(E.vx)||!ax)&&Math.random()<dt*(ax?30:8))P.push({x:E.x-Math.sign(E.vx)*6,y:E.y-2,vx:-E.vx*.3+(Math.random()-.5)*60,vy:-60-Math.random()*80,g:500,t:.5,l:.5,c:'#fff',r:2,ch:'c',rot:0});
-   {const ng=E.y>WY+4&&GAPS.find(g=>E.x>=g.a-14&&E.x<=g.b+14);if(ng&&ng.t==='net'&&!RACE){if(E.y>SHY&&state==='play')netBounce(ng)}else if(E.y>WY+4&&state==='play'&&!WPK){if(!mistake('gap'))startRescue()}}
+   {const ng=E.y>WY+4&&GAPS.find(g=>E.x>=g.a-14&&E.x<=g.b+14);if(ng&&ng.t==='net'&&!RACE){const tmn=CR&&CR.teams.find(q=>q.g===ng);if(E.nmT){E.y=H-6;E.vy=0;E.vx=0;if(T-E.nmT>1.2&&state==='play'){E.nmT=0;if(tmn){tmn.miss=0;tmn.dec=0}if(!mistake('gap'))startRescue()}}else if(tmn&&tmn.miss){if(E.y>=H-6&&state==='play'){E.y=H-6;E.vy=0;E.vx=0;E.nmT=T;ouch();E.dz=1.3;burst(E.x,H-8,['#fff','#ffd34d'],8,90,0,.5)}}else if(E.y>SHY&&state==='play')netBounce(ng)}else if(E.y>WY+4&&state==='play'&&!WPK){if(!mistake('gap'))startRescue()}}
    if(CLIMB&&state==='play'){if(E.on)E.safe={x:E.x,y:E.y};if(E.y-camY>H+40&&E.safe){if(!mistake('climb'))startClimbRescue()}
     const d=Math.hypot(E.x-STAR.x,E.y-40-STAR.y);if(d<70){if(got>=NEED||RACE){state='win';winT=T;sfx.win();burst(STAR.x,STAR.y,['#e2283a','#1f9a4f','#ffd84d','#5ad1ff','#fff'],90,260,260,2.6,'c');say(E,TH.id==='falls'?'I made it to the top!':'I made it to the star!',3);document.body.classList.remove('playing');ptr.clear();sync()}else if(T>gate.say){gate.say=T+3;say(E,'Find '+(NEED-got)+' more candy canes!',2.6);sfx.nope()}}}}}
   if(R)(R.type==='para'||R.type==='heli')?climbRescueStep(dt):rescueStep(dt);bearStep(dt);
