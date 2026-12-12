@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Elwyn's Christmas Adventure (version 21)</title>
+<title>Elwyn's Christmas Adventure (version 23)</title>
 <meta name="claude:search" content="A side-scrolling Christmas platform game for young children, played on a phone, tablet, computer or with a game controller. You run and jump as an elf, a dog or a cat through 43 snowy, sweet and festive levels, collecting candy canes and waving hello to friendly characters. Bonus levels include a New Year's Eve fireworks tour of cities and a 12 Days of Christmas song level, plus holiday levels with giant teeth to brush, a circus, an aeroplane flight to a sunny island and a water park with slides, pools and a lift. Four difficulty settings, from always-rescued to one life with a friendly polar bear giving chase. A race mode lets you race the pets to the finish for cups, medals and best times. Bright cartoon art with big touch buttons, like a gentle Mario-style platformer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +34,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 .whorow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0}.whob{border:3px solid #cfe2f2;border-radius:18px;background:#fff;padding:6px 10px;display:flex;flex-direction:column;align-items:center;font:800 15px 'Baloo 2',sans-serif;color:#17406b;cursor:pointer;min-width:96px;box-shadow:0 3px 0 rgba(10,40,80,.15)}.whob.cur{border-color:#1f9a4f;background:#e6f7ec}.whob canvas{width:70px;height:84px}#diffRow{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:320px;margin:0 auto 4px}#diffRow button{font:800 15px "Baloo 2",sans-serif;border:0;border-radius:12px;padding:8px;background:#e6eef6;color:#17406b;cursor:pointer}#diffRow button.sel{background:#1f9a4f;color:#fff}#dpRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:320px;margin:6px auto}#dpRow button{font:800 16px 'Baloo 2',sans-serif;border:0;border-radius:12px;padding:12px 8px;background:#e6eef6;color:#17406b;cursor:pointer}#dpRow button.sel{background:#1f9a4f;color:#fff}#dpInfo{font-size:14px;color:#4a5f75;margin:6px auto 12px;max-width:320px;min-height:40px}#diffInfo{font-size:13px;color:#4a5f75;margin:2px auto 10px;max-width:320px}.dlab{font-weight:800;color:#17406b;margin:4px 0}#restFC{font-size:64px;line-height:1.1}
 #setOpts{display:grid;gap:6px;margin:4px auto 10px;max-width:320px}#setOpts button{font:800 15px 'Baloo 2',sans-serif;border:0;border-radius:12px;padding:8px 12px;background:#1f9a4f;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer}#setOpts button.off{background:#9aa0ab}.tsth{font:800 13px 'Baloo 2',sans-serif;color:#8a4fd0;margin-top:6px;text-align:left}.gpf{outline:4px solid #ffd34d!important;outline-offset:2px;box-shadow:0 0 0 7px rgba(255,211,77,.35)!important}#setBtn{position:absolute;top:14px;right:12px;border:0;background:none;font-size:20px;opacity:.55;cursor:pointer;padding:4px}.delb{border:0;border-radius:14px;padding:6px 14px;font:800 14px "Baloo 2",sans-serif;background:#fde3e6;color:#b01828;cursor:pointer}.delb:disabled{opacity:.35;cursor:default}#delIn{font:800 18px "Baloo 2",sans-serif;padding:6px 10px;border:2px solid #cfdbe8;border-radius:12px;width:min(300px,80%);text-align:center;text-transform:uppercase}.pico{height:1.6em;width:1.6em;vertical-align:middle;margin:-.3em 0}.whob .plus{font-size:44px;line-height:84px;height:84px}
 #playAs{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 0;font:800 14px 'Baloo 2',sans-serif;color:#7a93ad}#playAs button{border:3px solid #cfe2f2;border-radius:14px;background:#fff;font:800 14px 'Baloo 2',sans-serif;color:#17406b;padding:3px 10px;cursor:pointer}#playAs #saBtn{border-color:#ffd34d;background:#fff7d6}#playAs button.sel{border-color:#1f9a4f;background:#e6f7ec;box-shadow:0 0 0 3px #ffd34d}
+.modebtn{font-size:17px;padding:9px 18px}.arcbtn{background:#efe6ff;box-shadow:0 2px 0 #cdb8f2}#storyBtn{background:#e6f0ff;box-shadow:0 2px 0 #b8cdee}#storyBtn.on{background:#2f7fd6;color:#fff}.arcbest{font-weight:800;color:#8a4fd0;margin:2px 0 8px}.arcrun{font-weight:700;color:#17406b;margin:6px 0 10px}#arcDiff{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:320px;margin:6px auto}#arcDiff button{font:800 16px 'Baloo 2',sans-serif;border:0;border-radius:12px;padding:12px 8px;background:#e6eef6;color:#17406b;cursor:pointer}#arcDiff button.sel{background:#8a4fd0;color:#fff}#arcInfo{font-size:14px;color:#4a5f75;margin:6px auto 12px;max-width:320px}
 .mebtn{margin:6px 0 0;border:0;background:#e6f7ec;border-radius:16px;padding:6px 14px;font:800 15px 'Baloo 2',sans-serif;color:#17406b;cursor:pointer;box-shadow:0 2px 0 #b8e0c4}.mewrap{display:flex;gap:12px;align-items:flex-start;justify-content:center}
 @media(max-width:560px){.mewrap{flex-direction:column;align-items:center}#mecv,#sacv{width:96px;height:122px}.mer b{width:60px}}#mecv{width:120px;height:153px;background:#eaf6ff;border-radius:14px;flex:none}#meRows{display:grid;gap:3px;text-align:left}.mer{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.mer b{font:800 12px 'Baloo 2',sans-serif;color:#7a93ad;letter-spacing:1px;text-transform:uppercase;width:64px}.mer .sw{width:23px;height:23px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cfe2f2;cursor:pointer;padding:0}
 .palb{background:conic-gradient(#e2283a,#ff8a1f,#f2c230,#3fc463,#2f7fd6,#8a4fd0,#ff6fae,#e2283a);color:#fff;font:900 16px/1 sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.6);display:inline-flex;align-items:center;justify-content:center}
@@ -131,10 +132,10 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 21</p>
-<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="jar" aria-label="Treat jar"></button><button id="meBtn" class="mebtn">✏️ Change your elf</button><button id="whoBtn" class="mebtn">👥 Change player</button><button id="raceBtn" class="mebtn racebtn">🏁 Race mode</button><button id="diffBtn" class="mebtn">🐣 Little Elf</button></div><div id="playAs"></div><div id="jarp" hidden></div>
-<p style="margin:4px auto 8px">Collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
-<div class="lvls" id="lvls"></div>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 23</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="jar" aria-label="Treat jar"></button><button id="meBtn" class="mebtn">✏️ Change your elf</button><button id="whoBtn" class="mebtn">👥 Change player</button><button id="storyBtn" class="mebtn modebtn">📖 Story</button><button id="raceBtn" class="mebtn racebtn modebtn">🏁 Race</button><button id="arcBtn" class="mebtn modebtn arcbtn">🕹️ Arcade</button><button id="diffBtn" class="mebtn">🐣 Little Elf</button></div><div id="playAs"></div><div id="jarp" hidden></div>
+<div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
+<div class="lvls" id="lvls"></div></div>
 <div class="how">
 <span><i><svg viewBox="0 0 40 40"><path d="M15 8 29 20 15 32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Walk</span>
 <span><i style="background:#e2283a"><svg viewBox="0 0 40 40"><path d="M9 26 20 15 31 26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Jump</span>
@@ -155,6 +156,9 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 <div class="ov" id="santap" hidden><div class="card"><h1>Design <span>Father Christmas!</span></h1><div class="mewrap"><canvas id="sacv" width="180" height="230"></canvas><div id="saRows"></div></div><button class="go" id="saok">Done!</button> <button class="delb" id="sacancel" style="margin-left:8px">Cancel</button></div></div>
 <div class="ov" id="petp" hidden><div class="card"><h1 id="petT">A special <span>present!</span></h1><div id="petBox" class="petbox"><div id="petGift" class="pgift">🎁</div><canvas id="petcv" width="300" height="220" hidden></canvas></div><p id="petMsg" style="font-weight:800;color:#17406b;margin:6px 0;text-align:center">Tap the present to open it!</p><button class="go" id="petok" hidden>Yay!</button></div></div>
 <div class="ov" id="deerp" hidden><div class="card"><h1>Choose your <span>reindeer!</span></h1><div id="deerRows"></div></div></div>
+<div class="ov" id="arcp" hidden><div class="card" style="max-width:440px"><h1>🕹️ <span>Arcade</span></h1><p id="arcBest" class="arcbest"></p><div id="arcBody"></div><div><button class="link" id="arcBack">Back</button></div></div></div>
+<div class="ov" id="arcb" hidden><div class="card"><h1 id="arcbT"></h1><p id="arcbM" class="arcrun"></p><button class="go" id="arcbGo">Go!</button><div><button class="link" id="arcbHome">Home (your run is saved)</button></div></div></div>
+<div class="ov" id="arco" hidden><div class="card"><h1 id="arcoT"></h1><p id="arcoM" class="arcrun"></p><button class="go" id="arcoAgain">Play Arcade again</button><div><button class="link" id="arcoHome">Home</button></div></div></div>
 <div class="ov" id="diffp" hidden><div class="card" style="max-width:400px"><h1>How <span>tricky?</span></h1><div id="dpRow"></div><p id="dpInfo"></p><button class="go" id="dpok">Done!</button></div></div>
 <div class="ov" id="setp" hidden><div class="card" style="max-width:440px"><h1>Settings</h1><div id="setMain"><div id="setOpts"></div><p class="dlab">How tricky?</p><div id="diffRow"></div><p id="diffInfo"></p><p style="font-weight:700;color:#17406b">Player: <b id="setName"></b></p><button class="delb" id="delOpen">🗑️ Delete this player</button><p id="delLast" style="font-size:13px;color:#6b7f95" hidden>This is the only player, so it can't be deleted.</p></div><div id="delBox" hidden><p style="font-weight:700;color:#17406b;margin:8px 0">To delete this player, type<br><b id="delWord" style="color:#e2283a"></b><br>in the box below. This removes their elf, progress, presents and pets.</p><input id="delIn" autocomplete="off" autocapitalize="characters" spellcheck="false"><div style="margin-top:10px"><button class="delb" id="delGo" disabled>Delete</button></div></div><button class="go" id="setClose" style="margin-top:12px">Cancel</button></div></div>
 <div class="ov" id="racep" hidden><div class="card"><h1>Race <span>mode!</span></h1><div id="raceWho"></div><p id="raceInfo" style="margin:6px auto 8px"></p><div class="lvls" id="rlvls"></div><button class="go" id="raceBack">Back</button></div></div>
@@ -3072,7 +3076,7 @@ function step(dt){T+=dt;petsStep(dt);raceStep(dt);s2Step(dt);tgtStep(dt);decoSte
    checkGate()}
   if(gate.open&&gate.o<1)gate.o=Math.min(1,gate.o+dt*.9);
   if(state==='play'&&(gate.o>=1||TH.noGate)&&E.x>=GIANT-26&&TH.id==='decor'&&DEC.phase<3){if(DEC.phase===0)openDeco()}else if(state==='play'&&(gate.o>=1||TH.noGate)&&E.x>=GIANT-26&&!(WPK&&E.y<GY-60)){state='win';winT=T;if(TH.id==='world'&&!isS())say(FC,'Ho ho ho! Merry Christmas, Elwyn!',4);if(TH.id==='carol'){const tm=AN.find(a=>a.k==='tim'),sc=AN.find(a=>a.k==='scrooge');if(sc){sc.x=E.x-70;say(sc,'Merry Christmas, everyone!',3.5)}if(tm){tm.x=E.x+60;tm.hop=.6;say(tm,'God bless us, every one!',4)}}if(TH.id==='sparkle')say(E,'Thank you, Sparkle!',3);if(NYE||D12)xWin();if(TB||CR)xWin2();if(WPK||PLN)xWin3();if(TH.id==='party'&&congaOn){burst(E.x,E.y-60,['#ff4fd8','#2fd0ff','#ffd34d','#7cff6b','#fff'],90,260,260,2.6,'c');say(E,'Hooray! What a conga!',3)}if(SANTA)say(SANTA,TH.dust?'Ho ho ho! Thank you, Elwyn! Now the reindeer can fly!':'Ho ho ho! Well done, Elwyn!',4);if(TH.dust)sleighT=T+.6;if(TH.bed){E.inbed=true;E.hide=true;nightT=T;say(BED,'Goodnight, Elwyn!',4.5);toneCh='m';[523,659,784,659,587,523,494,523].forEach((f,i)=>tone(f,.6,'sine',.08,0,.4+i*.45));toneCh='e'}else sfx.win();burst(GIANT+30,GY-150,['#e2283a','#1f9a4f','#ffd84d','#5ad1ff','#fff'],90,260,260,2.6,'c');document.body.classList.remove('playing');ptr.clear();sync()}
-  if(state==='win'&&T-winT>(NYE||D12?6:TB||CR||WPK||PLN?4.6:TH.dust||TH.bed?4.6:TH.fly?3.4:TH.id==='party'&&congaOn?3.4:1.8)&&$('win').hidden){if(RACE)raceWin();else{$('sCanes').textContent=(TH.id==='world'?'Stars: ':TH.id==='nye'?'Sparklers: ':TH.id==='teeth'?'Sparkles: ':'Candy canes: ')+got+(TH.id==='world'?' · Presents delivered: '+delivered:'')+(TH.dust?' · Magic dust: '+dustGot:'')+(TH.id==='roofs'?' · Presents delivered: '+delivered:'')+(TH.id==='panto'?' · Sweets: '+sweets:'')+(TH.id==='dinner'?' · Pudding coins: '+sweets:'')+(TH.id==='carol'?' · Humbugs: '+sweets:'');$('sFriends').textContent='Friends: '+friends+' of '+AN.length;lifeBonus();buildPresents();document.querySelector('#win h1').innerHTML=LVI===LV.length-1?'The End! <span>Merry Christmas!</span>':'Hooray! <span>'+escH(PNAME())+' did it!</span>';$('again').textContent=LVI<LV.length-1?'Next level: '+LV[LVI+1].name:'Play again from level 1';$('win').hidden=false}}
+  if(state==='win'&&T-winT>(NYE||D12?6:TB||CR||WPK||PLN?4.6:TH.dust||TH.bed?4.6:TH.fly?3.4:TH.id==='party'&&congaOn?3.4:1.8)&&$('win').hidden){if(RACE)raceWin();else if(ARCON)arcWin();else{$('sCanes').textContent=(TH.id==='world'?'Stars: ':TH.id==='nye'?'Sparklers: ':TH.id==='teeth'?'Sparkles: ':'Candy canes: ')+got+(TH.id==='world'?' · Presents delivered: '+delivered:'')+(TH.dust?' · Magic dust: '+dustGot:'')+(TH.id==='roofs'?' · Presents delivered: '+delivered:'')+(TH.id==='panto'?' · Sweets: '+sweets:'')+(TH.id==='dinner'?' · Pudding coins: '+sweets:'')+(TH.id==='carol'?' · Humbugs: '+sweets:'');$('sFriends').textContent='Friends: '+friends+' of '+AN.length;lifeBonus();buildPresents();document.querySelector('#win h1').innerHTML=LVI===LV.length-1?'The End! <span>Merry Christmas!</span>':'Hooray! <span>'+escH(PNAME())+' did it!</span>';$('again').textContent=LVI<LV.length-1?'Next level: '+LV[LVI+1].name:'Play again from level 1';$('win').hidden=false}}
   E.wave=Math.max(0,E.wave-dt);flash-=dt*3;
   $('bw').classList.toggle('hint',state==='play'&&AN.some(a=>!a.g&&Math.abs(a.x-E.x)<130));}
  AN.forEach(a=>a.hop=Math.max(0,a.hop-dt));if(WHEEL&&WHEEL.fr){const[fx,fy]=wheelPos(4);WHEEL.fr.x=fx;WHEEL.fr.y=fy+30}
@@ -3115,7 +3119,7 @@ const CHAP=[[0,'❄️ Snowy fun'],[8,'🍬 Sweet treats'],[13,'🧊 Ice & wild 
 function lvOpen(i){let ul=0;try{ul=PC.ul}catch(e){}if(ul||i===0||SAVE.lv[LV[i].name])return true;let f=-1;LV.forEach((l,j)=>{if(SAVE.lv[l.name])f=j});return i<=f+1}
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function updNames(){let n='Elwyn';try{n=PNAME0()}catch(e){}const g=$('gtitle');if(g)g.innerHTML=escH(n)+"'s <span>Christmas Adventure</span>";const t=$('turnp');if(t)t.textContent=n+"'s world is wide, so it's best played sideways."}
-function renderMenu(){updNames();if(typeof renderPlayAs==='function')renderPlayAs();let firstLocked=-1;$('lvls').innerHTML=LV.map((l,i)=>{const op=lvOpen(i);if(!op){if(firstLocked<0)firstLocked=i;return ''}const ch=CHAP.find(c=>c[0]===i);const hd=ch?`<div class="chap">${ch[1]}</div>`:'';const r=SAVE.lv[l.name];let g='';const pool=r&&r.b?[0,1,2].map(k=>giftFor(l.name,k)):null;for(let k=0;k<3;k++)g+=r&&k<r.b?(r.o[k]?'<span class="toy" title="'+pool[k][0]+'">'+pool[k][1]+'</span>':GW):GN;return hd+`<button class="lv" data-i="${i}" style="background:${LVC[i]}"><b style="color:${LVC[i]}">${i+1}</b><span class="em">${l.theme==='decor'&&SAVET()?treeSvg():l.icicles?'🧊':LEM[l.theme]||'🎄'}</span><span class="nm">${l.name}</span><span class="gifts">${g}${rBadge(l.name)}</span></button>`}).join('')+(firstLocked>=0?(CHAP.find(c=>c[0]===firstLocked)?`<div class="chap">${CHAP.find(c=>c[0]===firstLocked)[1]}</div>`:'')+`<div class="lv lvlock"><b>${firstLocked+1}</b><span class="em">❓</span><span class="nm">Next adventure…</span><span class="gifts">🔒</span></div>`:'');
+function renderMenu(){ARCON=false;updNames();if(typeof renderPlayAs==='function')renderPlayAs();let firstLocked=-1;$('lvls').innerHTML=LV.map((l,i)=>{const op=lvOpen(i);if(!op){if(firstLocked<0)firstLocked=i;return ''}const ch=CHAP.find(c=>c[0]===i);const hd=ch?`<div class="chap">${ch[1]}</div>`:'';const r=SAVE.lv[l.name];let g='';const pool=r&&r.b?[0,1,2].map(k=>giftFor(l.name,k)):null;for(let k=0;k<3;k++)g+=r&&k<r.b?(r.o[k]?'<span class="toy" title="'+pool[k][0]+'">'+pool[k][1]+'</span>':GW):GN;return hd+`<button class="lv" data-i="${i}" style="background:${LVC[i]}"><b style="color:${LVC[i]}">${i+1}</b><span class="em">${l.theme==='decor'&&SAVET()?treeSvg():l.icicles?'🧊':LEM[l.theme]||'🎄'}</span><span class="nm">${l.name}</span><span class="gifts">${g}${rBadge(l.name)}</span></button>`}).join('')+(firstLocked>=0?(CHAP.find(c=>c[0]===firstLocked)?`<div class="chap">${CHAP.find(c=>c[0]===firstLocked)[1]}</div>`:'')+`<div class="lv lvlock"><b>${firstLocked+1}</b><span class="em">❓</span><span class="nm">Next adventure…</span><span class="gifts">🔒</span></div>`:'');
  const tot=jarTot(),fill=Math.min(1,(tot%100)/100),j=SAVE.jar;$('jar').innerHTML=`<svg viewBox="0 0 34 40"><rect x="5" y="2" width="24" height="6" rx="2" fill="#c9a227"/><path d="M4 10h26v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="rgba(200,230,255,.6)" stroke="#9cc6e2" stroke-width="2"/><rect x="6" y="${36-24*fill}" width="22" height="${24*fill}" rx="2" fill="#ff8fb0"/>${[0,1,2,3,4].map(k=>fill>k/5?`<circle cx="${9+k*4}" cy="${33-k*4}" r="2.5" fill="${['#e2283a','#ffd34d','#1f9a4f','#2f7fd6','#fff'][k]}"/>`:'').join('')}</svg><span>Treat jar: ${tot} treats · ${SAVE.st} sticker${SAVE.st===1?'':'s'}</span>`;
  $('jarp').innerHTML=`🍭 Candy canes: ${j.c||0} · 🍬 Sweets: ${j.s||0} · 🪙 Pudding coins: ${j.o||0} · ⭐ Stars: ${j.t||0} · ✨ Magic dust: ${j.d||0} · ⚪ Snowballs: ${j.b||0} · ⚫ Humbugs: ${j.h||0}${SAVE.st?'<div class="stk">'+STICK.slice(0,SAVE.st).join('')+'</div>':'<div>Collect 100 treats for your first sticker!</div>'}<div>${100-tot%100} more treats until the next sticker.</div>`}
 function meOf(id){if(id===PID)return ME;let m=Object.assign({},PLD);try{Object.assign(m,JSON.parse(localStorage.getItem(id?'elwynMe_'+id:'elwynMe')||'{}'))}catch(e){}return m}
@@ -3314,52 +3318,92 @@ document.addEventListener('pointerdown',e=>{if(!$('sndp').hidden&&!e.target.clos
 /* ---------- difficulty (v13) ----------
    All the difficulty numbers live here. Change them only in this block. */
 const DIFF={
- little:{name:'Little Elf',info:'Always rescued. Play as long as you like.'},
- elf:{name:'Elf',rescues:3,lives:5,cont:5,rest:10,info:'3 rescues a level, then a mistake costs a life. 5 lives and 5 continues.'},
- big:{name:'Big Elf',rescues:3,lives:3,cont:1,rest:60,info:'3 rescues a level, then a mistake costs a life. 3 lives and 1 continue.'},
- grown:{name:'Grown-up Elf',rescues:0,lives:1,cont:0,bear:{start:90,grow:3,max:250,gap:650},info:'One life, no rescues, and a polar bear wants a hug!'}};
+ little:{name:'Little Elf',info:'Super easy: always rescued.'},
+ elf:{name:'Elf',rescues:3,lives:5,cont:5,info:'Story: 3 hearts a level, then back to the start of the level. Arcade: 5 lives and 5 continues.'},
+ big:{name:'Big Elf',rescues:1,lives:3,cont:1,info:'Story: 1 heart a level, then back to the start of the level. Arcade: 3 lives and 1 continue.'},
+ grown:{name:'Grown-up Elf',rescues:0,lives:1,cont:0,bear:{start:90,grow:3,max:250,gap:650},info:'No hearts, and a polar bear wants a hug! Arcade: 1 life.'}};
 const DORD=['little','elf','big','grown'];
 /* levels with nothing that can hurt you (hearts still show, nothing is lost) */
 const CALM=['snowman','sky','sparkle','world','plane','wpark'];
 let DF=(()=>{try{const v=JSON.parse(localStorage.getItem(PK('elwynDiff'))||'null');if(v&&DIFF[v.d])return v}catch(e){}return {d:'little',lives:0,cont:0,lock:0}})();
 function dfSave(){try{localStorage.setItem(PK('elwynDiff'),JSON.stringify(DF))}catch(e){}}
-const dfD=()=>DIFF[DF.d]||DIFF.little;
+const dfD=()=>DIFF[ARCON&&ARC?ARC.d:DF.d]||DIFF.little;
 const calmLv=()=>!!LV[LVI]&&CALM.includes(LV[LVI].theme);
 let HEARTS=0,BEAR=null,OOPS=null,LMSG=null;
 function dfCheck(){const D=dfD();if(!D.lives)return;if(DF.lock&&Date.now()>=DF.lock){DF.lock=0;DF.lives=D.lives;DF.cont=D.cont;dfSave()}}
 function setDiff(k){if(!DIFF[k]||k===DF.d)return;const D=DIFF[k];DF={d:k,lives:D.lives||0,cont:D.cont||0,lock:0};dfSave();try{updDiffBtn()}catch(e){}}
 /* called from start(); returns false if the level must not start */
-function diffGate(){dfCheck();const D=dfD();if(!D.lives)return true;
+function diffGate(){if(!ARCON)return true;const D=dfD();if(!D.lives)return true;if(ARC&&ARC.lives<=0){if(ARC.cont>0)showCont();else arcGameOver();return false}return true;
  if(DF.lock>Date.now()){showRest();return false}
  if(DF.lives<=0){if(DF.cont>0){showCont();return false}DF.lives=D.lives;dfSave()}
  return true}
-function diffLevelStart(){const D=dfD();HEARTS=D.rescues||0;OOPS=null;LMSG=null;BEAR=null;
+function diffLevelStart(){const D=dfD();HEARTS=ARCON&&ARC?ARC.hearts:(D.rescues||0);OOPS=null;LMSG=null;BEAR=null;
  if(D.bear&&!calmLv()&&!CLIMB)BEAR={x:E.x-420,y:GY,v:D.bear.start,walk:0,go:false,h:74,said:0,hug:0}}
 /* every mistake comes through here; true = handled (skip the normal rescue) */
 function mistake(kind){const D=dfD();if(RACE||!D.lives||calmLv()||state!=='play')return false;
- if(D.bear){oops(kind==='fall'?'Ouch! Back to the start!':'Oops! Back to the start!');return true}
+ if(D.bear&&!ARCON){oops(kind==='fall'?'Ouch! Back to the start!':'Oops! Back to the start!');return true}
  if(HEARTS>0){HEARTS--;burst(E.x,E.y-80,['#e2283a','#ff5c8a'],5,60,0,1,'♥');return false}
+ if(!ARCON){oops('Out of hearts! Back to the start!');return true}
  loseLife(kind);return true}
 function oops(txt){OOPS={t:performance.now(),txt};state='pause';E.vx=0;tone(392,.25,'triangle',.08,196);
  setTimeout(()=>{if(OOPS&&state==='pause'&&$('pause').hidden)start(LVI)},1900)}
 function loseLife(kind){const D=dfD();
  if(kind==='gap'){startRescue(1);const lx=R.lx,ly=R.ly||GY;R=null;Object.assign(E,{ctrl:true,rot:0,pose:null,x:lx,y:ly,vx:0,vy:0,on:true,lg:T,dir:1,st:0,sy:ly,att:null,dz:0,hide:false})}
  else if(kind==='climb'&&E.safe){Object.assign(E,{ctrl:true,att:null,dz:0,vx:0,vy:0,hide:false,rot:0,pose:null,x:E.safe.x,y:E.safe.y,on:true,lg:T,sy:E.safe.y,st:0})}
- DF.lives=Math.max(0,DF.lives-1);dfSave();E.blink=T+1.6;LMSG={t:T,txt:DF.lives>0?'-1 life':'No lives left!'};
+ ARC.lives=Math.max(0,ARC.lives-1);arcSave();E.blink=T+1.6;LMSG={t:T,txt:ARC.lives>0?'-1 life':'No lives left!'};
  burst(E.x,E.y-40,['#fff','#ffd34d','#bfe9ff'],14,120,0,.8);tone(523,.15,'triangle',.08,262);tone(330,.3,'triangle',.07,165,.15);
- if(DF.lives<=0){state='pause';E.vx=0;setTimeout(()=>{if(state==='pause'&&$('pause').hidden)(DF.cont>0?showCont():lockOut())},1300)}}
+ if(ARC.lives<=0){state='pause';E.vx=0;setTimeout(()=>{if(state==='pause'&&$('pause').hidden)(ARC.cont>0?showCont():arcGameOver())},1300)}}
 function toMenuD(){$('contp').hidden=true;$('restp').hidden=true;renderMenu();$('start').hidden=false;state='menu';settleE();document.body.classList.remove('playing')}
-function showCont(){const n=DF.cont;$('contN').textContent='You have '+n+' continue'+(n===1?'':'s')+' left.';$('start').hidden=true;$('win').hidden=true;document.body.classList.remove('playing');$('contp').hidden=false}
+function showCont(){const n=ARC?ARC.cont:0;$('contN').textContent='You have '+n+' continue'+(n===1?'':'s')+' left.';$('start').hidden=true;$('win').hidden=true;document.body.classList.remove('playing');$('contp').hidden=false}
 function lockOut(){const D=dfD();DF.lock=Date.now()+D.rest*60000;DF.lives=D.lives;DF.cont=D.cont;dfSave();state='menu';showRest()}
 let restIv=0;function showRest(){$('start').hidden=true;$('win').hidden=true;$('contp').hidden=true;document.body.classList.remove('playing');$('restp').hidden=false;
  const up=()=>{const ms=DF.lock-Date.now();if(ms<=0||$('restp').hidden){clearInterval(restIv);if(ms<=0&&!$('restp').hidden){dfCheck();$('restT').textContent='Rest time is over. Off you go!'}return}
   const s=Math.ceil(ms/1000);$('restT').textContent='Come back in '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
  $('restM').textContent='Father Christmas says it\'s time for '+PNAME()+' to have a little rest. Come back after '+(dfD().rest>=60?'an hour':dfD().rest+' minutes')+'!';clearInterval(restIv);restIv=setInterval(up,1000);up()}
-$('contgo').onclick=()=>{const D=dfD();DF.cont=Math.max(0,DF.cont-1);DF.lives=D.lives;dfSave();$('contp').hidden=true;start(LVI)};
+$('contgo').onclick=()=>{if(!ARC){$('contp').hidden=true;toMenuD();return}const D=DIFF[ARC.d];ARC.cont=Math.max(0,ARC.cont-1);ARC.lives=D.lives;arcSave();$('contp').hidden=true;arcPlay()};
 $('contmenu').onclick=toMenuD;$('restok').onclick=()=>{clearInterval(restIv);toMenuD()};
 /* earning a life back: candy-cane target hit and everyone said hello */
-function lifeBonus(){const D=dfD(),el=$('sLife');el.textContent='';if(!D.lives||D.bear)return;
+function lifeBonus(){const D=dfD(),el=$('sLife');el.textContent='';if(!ARCON||!D.lives||D.bear)return;
  if(got>=NEED&&friends>=AN.length&&DF.lives<D.lives){DF.lives++;dfSave();el.textContent='❤️ You won a life back! Lives: '+DF.lives}}
+/* ---------- v23: Arcade mode (Story keeps hearts only, no lives) ----------
+   ARC = saved run per player {d,i,lives,cont,hearts,canes} in elwynArc; ARCON = playing an Arcade level now.
+   Best record ARCB {lv,canes,d} in elwynArcBest. Levels 1..ARC_LAST()+1 (ends at Around the World). */
+var ARC=null,ARCON=false,arcT=0;try{ARC=JSON.parse(localStorage.getItem(PK('elwynArc'))||'null')}catch(e){}
+var ARCB={lv:0,canes:0,d:''};try{Object.assign(ARCB,JSON.parse(localStorage.getItem(PK('elwynArcBest'))||'{}'))}catch(e){}
+try{DF.lock=0}catch(e){}
+const ARC_LAST=()=>{const i=LV.findIndex(l=>l.theme==='world');return i<0?36:i};
+function arcSave(){try{if(ARC)localStorage.setItem(PK('elwynArc'),JSON.stringify(ARC));else localStorage.removeItem(PK('elwynArc'))}catch(e){}}
+function arcBest(reached,canes,d){let ch=0;if(reached>ARCB.lv){ARCB.lv=reached;ARCB.d=d;ch=1}if(canes>ARCB.canes){ARCB.canes=canes;ch=1}if(ch)try{localStorage.setItem(PK('elwynArcBest'),JSON.stringify(ARCB))}catch(e){}}
+function arcNew(d){const D=DIFF[d];ARC={d,i:0,lives:D.lives||0,cont:D.cont||0,hearts:Math.min(3,D.rescues||0),canes:0};arcSave()}
+function arcInfo(k){const D=DIFF[k];if(!D.lives)return 'Super easy: always rescued and no game over. Just enjoy the journey!';
+ return D.lives+(D.lives===1?' life':' lives')+', '+(D.cont?D.cont+(D.cont===1?' continue':' continues'):'no continues')+', '+(D.rescues?D.rescues+(D.rescues===1?' heart':' hearts')+' to start (+1 for each level you finish, up to 3)':'no hearts')+(D.bear?', and the polar bear wants a hug!':'.')+' Game over sends you back to Level 1.'}
+function arcHide(){for(const id of['arcp','arcb','arco'])$(id).hidden=true}
+function arcPlay(){arcHide();ARCON=true;const D=DIFF[ARC.d];if(D.lives&&ARC.lives<=0){if(ARC.cont>0){showCont();return}arcGameOver();return}start(ARC.i)}
+function openArc(){ARCON=false;const b=$('arcBody'),nm=k=>DEMO[k]+' '+DIFF[k].name;
+ $('arcBest').textContent=ARCB.lv?'Best so far: reached Level '+ARCB.lv+' · '+ARCB.canes+' candy canes':'Can you get all the way to Level '+(ARC_LAST()+1)+'?';
+ if(ARC){const D=DIFF[ARC.d];b.innerHTML='<p class="arcrun">Saved run: <b>Level '+(ARC.i+1)+': '+escH(LV[ARC.i].name)+'</b><br>'+nm(ARC.d)+(D.lives?' · ❤️ '+ARC.hearts+' · lives '+ARC.lives+' · continues '+ARC.cont:'')+'</p><button class="go" id="arcGo">Carry on</button><div id="arcAgainBox"><button class="link" id="arcRestart">Start again</button></div>';
+  $('arcGo').onclick=e=>{e.stopPropagation();ac();arcPlay()};
+  $('arcRestart').onclick=e=>{e.stopPropagation();$('arcAgainBox').innerHTML='<p class="arcrun">Are you sure? Your run at Level '+(ARC.i+1)+' will end.</p><button class="delb" id="arcYes">Yes, start again</button> <button class="link" id="arcNo">No</button>';
+   $('arcYes').onclick=ev=>{ev.stopPropagation();ARC=null;arcSave();openArc()};$('arcNo').onclick=ev=>{ev.stopPropagation();openArc()}}}
+ else{let sel=DF.d;const draw=()=>{b.innerHTML='<p class="dlab">How tricky? It stays the same for the whole run.</p><div id="arcDiff"></div><p id="arcInfo"></p><button class="go" id="arcStart">Start at Level 1</button>';
+   const r=$('arcDiff');for(const k of DORD){const x=document.createElement('button');x.textContent=nm(k);if(k===sel)x.className='sel';x.onclick=e=>{e.stopPropagation();sel=k;tone(784,.08,'triangle',.08);draw()};r.appendChild(x)}
+   $('arcInfo').textContent=arcInfo(sel);$('arcStart').onclick=e=>{e.stopPropagation();ac();arcNew(sel);arcPlay()}};draw()}
+ $('arcBack').onclick=e=>{e.stopPropagation();arcHide();toMenuD()};
+ $('start').hidden=true;$('arcp').hidden=false}
+function arcWin(){const D=dfD(),done=ARC.i;ARC.canes+=got;let bonus='';
+ if(D.lives){ARC.hearts=Math.min(3,HEARTS+1);if(!D.bear&&got>=NEED&&friends>=AN.length&&ARC.lives<D.lives){ARC.lives++;bonus=' You won a life back!'}}
+ arcBest(Math.min(done+2,ARC_LAST()+1),ARC.canes,ARC.d);if(done>=ARC_LAST()){arcEnd();return}ARC.i=done+1;arcSave();state='menu';
+ $('arcbT').innerHTML='⭐ Level '+(done+1)+' <span>done!</span>';
+ $('arcbM').textContent='Next: Level '+(ARC.i+1)+': '+LV[ARC.i].name+(D.lives?' · ❤️ '+ARC.hearts+' · lives '+ARC.lives:'')+bonus;
+ document.body.classList.remove('playing');$('arcb').hidden=false;clearTimeout(arcT);arcT=setTimeout(()=>{if(!$('arcb').hidden)arcPlay()},3000);
+ $('arcbGo').onclick=e=>{e.stopPropagation();clearTimeout(arcT);arcPlay()};$('arcbHome').onclick=e=>{e.stopPropagation();clearTimeout(arcT);arcHide();toMenuD()}}
+function arcEnd(){const c=ARC.canes;ARC=null;arcSave();ARCON=false;state='menu';
+ $('arcoT').innerHTML='🎅 You saved <span>Christmas!</span>';$('arcoM').textContent=PNAME()+' made it all the way to Level '+(ARC_LAST()+1)+'! Candy canes: '+c+'.';arcOver();
+ [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.09,0,i*.16))}
+function arcGameOver(){const reached=ARC.i+1,c=ARC.canes;arcBest(reached,c,ARC.d);ARC=null;arcSave();ARCON=false;state='menu';
+ $('arcoT').innerHTML='Game <span>over!</span>';$('arcoM').textContent='You reached Level '+reached+' and collected '+c+' candy canes. Next time you start again at Level 1.';arcOver()}
+function arcOver(){$('start').hidden=true;$('win').hidden=true;$('contp').hidden=true;$('arcb').hidden=true;document.body.classList.remove('playing');$('arco').hidden=false;
+ $('arcoAgain').onclick=e=>{e.stopPropagation();$('arco').hidden=true;openArc()};$('arcoHome').onclick=e=>{e.stopPropagation();$('arco').hidden=true;toMenuD()}}
 /* polar bear (Grown-up Elf) */
 function trapGap(g){if(g.tz==null)g.tz=SWS.some(s=>s.tr&&s.ax>g.a&&s.ax<g.b)?1:0;return g.tz}
 function bearStep(dt){const B=dfD().bear;if(!BEAR||!B||state!=='play')return;
@@ -3373,36 +3417,60 @@ function bearStep(dt){const B=dfD().bear;if(!BEAR||!B||state!=='play')return;
  const g=GAPS.find(g=>BEAR.x>g.a-10&&BEAR.x<g.b+10);BEAR.y=g?GY-Math.sin(Math.PI*(BEAR.x-g.a+10)/(g.b-g.a+20))*80:GY;
  if(E.x-BEAR.x<260&&T>BEAR.said){BEAR.said=T+7;say(BEAR,['Come here for a hug!','I just want a cuddle!','Wait for me!'][Math.random()*3|0],2)}
  if(!R&&!hi&&Math.abs(E.x-BEAR.x)<34){BEAR.hug=performance.now();BEAR.x=E.x;state='pause';E.vx=0;E.dir=-1;[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.08,0,i*.15));
-  setTimeout(()=>{if(BEAR&&BEAR.hug&&state==='pause'&&$('pause').hidden)start(LVI)},2600)}}
+  setTimeout(()=>{if(BEAR&&BEAR.hug&&state==='pause'&&$('pause').hidden){if(ARCON)loseLife('hug');else start(LVI)}},2600)}}
 function bearOutline(){cx.strokeStyle='#8fa6b8';cx.lineWidth=2;cx.stroke()}
-function drawBear(){if(!BEAR)return;const x=BEAR.x-cam,y=BEAR.y;if(x<-120||x>W+120)return;const W2='#f6f9fc',SH='#dde8f0',INK='#1c2430';
- if(BEAR.hug){/* standing up, arms come after the player */const ex=E.x-cam+6,ey=E.y;
-  cx.beginPath();cx.ellipse(ex,ey-52,30,48,0,0,7);cx.fillStyle=W2;cx.fill();bearOutline();ell(ex,ey-44,20,32,SH);
-  for(const s of[-1,1]){cx.beginPath();cx.ellipse(ex+s*16,ey-6,11,8,0,0,7);cx.fillStyle=W2;cx.fill();bearOutline()}
-  for(const s of[-1,1]){cx.beginPath();cx.arc(ex+s*14,ey-130,8,0,7);cx.fillStyle=W2;cx.fill();bearOutline();circ(ex+s*14,ey-130,4,'#e6cfd6')}
-  cx.beginPath();cx.arc(ex,ey-114,21,0,7);cx.fillStyle=W2;cx.fill();bearOutline();
-  ell(ex,ey-106,10,8,SH);circ(ex,ey-109,4,INK);circ(ex-8,ey-119,2.6,INK);circ(ex+8,ey-119,2.6,INK);circ(ex-13,ey-108,4,'rgba(255,140,170,.45)');circ(ex+13,ey-108,4,'rgba(255,140,170,.45)');
-  cx.strokeStyle=INK;cx.lineWidth=1.6;cx.beginPath();cx.arc(ex,ey-104,4,.2,Math.PI-.2);cx.stroke();return}
- const sw=Math.sin(BEAR.walk),air=y<GY-2;
- [[-38,1],[-22,-1],[12,1],[28,-1]].forEach(([lx,ph])=>{const s=air?(lx<0?-6:6):sw*ph*7;cx.beginPath();cx.ellipse(x+lx+s,y-12,7,13,0,0,7);cx.fillStyle=lx===-22||lx===28?SH:W2;cx.fill();bearOutline()});
- cx.beginPath();cx.ellipse(x-8,y-34,46,24,0,0,7);cx.fillStyle=W2;cx.fill();bearOutline();ell(x-8,y-24,38,11,SH);circ(x-52,y-40,6,W2);
- const hy=y-46+Math.abs(sw)*2;cx.beginPath();cx.arc(x+32,hy-14,7,0,7);cx.fillStyle=W2;cx.fill();bearOutline();circ(x+32,hy-14,3.5,'#e6cfd6');
- cx.beginPath();cx.arc(x+40,hy,18,0,7);cx.fillStyle=W2;cx.fill();bearOutline();
- cx.beginPath();cx.ellipse(x+56,hy+5,11,8,0,0,7);cx.fillStyle=W2;cx.fill();bearOutline();circ(x+64,hy+2,4,INK);circ(x+44,hy-5,2.6,INK);circ(x+40,hy+6,4,'rgba(255,140,170,.45)');
- cx.strokeStyle=INK;cx.lineWidth=1.6;cx.beginPath();cx.arc(x+57,hy+8,4,.3,Math.PI-.6);cx.stroke()}
+/* ---------- v22: polar bear look (D2 arctic white, hug 9bc+) ---------- */
+const PBC='#ffffff',PBS='#d6e8f6',PBF='rgba(120,160,200,.55)',PBI='#4a5a6e',PBK='#1c2430',PBP='#2a2f3a',PBA='#8aa3bc';
+function pbLine(lw,c){cx.strokeStyle=c||PBI;cx.lineWidth=lw||2;cx.stroke()}
+function pbOe(x,y,rx,ry,f,lw){cx.beginPath();cx.ellipse(x,y,rx,ry,0,0,7);cx.fillStyle=f;cx.fill();pbLine(lw||2)}
+function pbOc(x,y,r,f,lw,c){cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=f;cx.fill();pbLine(lw||2,c)}
+function pbFluff(x,y,rx,ry,f,n,lw,tuft){let qx=0,qy=0;cx.beginPath();for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,b=(i+.5)/n*Math.PI*2,px=x+Math.cos(a)*rx,py=y+Math.sin(a)*ry;if(i===0)cx.moveTo(px,py);else cx.quadraticCurveTo(qx,qy,px,py);qx=x+Math.cos(b)*(rx+tuft);qy=y+Math.sin(b)*(ry+tuft)}cx.closePath();cx.fillStyle=f;cx.fill();pbLine(lw)}
+function pbEye(x,y,r){circ(x,y,r,PBK);circ(x+r*.35,y-r*.35,r*.38,'#fff')}
+function pbLeg(x,y,s,col){cx.beginPath();cx.moveTo(x-7,y-26);cx.quadraticCurveTo(x-9+s*.3,y-10,x-8+s,y-3);cx.lineTo(x+9+s,y-3);cx.quadraticCurveTo(x+9,y-14,x+7,y-26);cx.closePath();cx.fillStyle=col;cx.fill();pbLine(2);
+ pbOe(x+1+s,y-3,10,4.5,col,2);for(let i=0;i<3;i++){cx.beginPath();cx.moveTo(x+6+s+i*2.4,y-2);cx.lineTo(x+8+s+i*2.4,y+.8);pbLine(1.3)}}
+function pbWalk(x,y,sw,air){const leg=(lx,ph,col)=>pbLeg(x+lx,y,air?(lx<0?-7:7):sw*ph*8,col);
+ leg(-26,-1,PBS);leg(24,-1,PBS);pbFluff(x-57,y-40,5,5,PBC,7,1.6,1.6);
+ cx.beginPath();cx.moveTo(x-56,y-36);cx.quadraticCurveTo(x-56,y-58,x-28,y-56);cx.quadraticCurveTo(x+8,y-64,x+22,y-58);cx.quadraticCurveTo(x+34,y-52,x+34,y-36);cx.quadraticCurveTo(x+30,y-18,x+6,y-16);cx.lineTo(x-38,y-16);cx.quadraticCurveTo(x-56,y-18,x-56,y-36);cx.closePath();cx.fillStyle=PBC;cx.fill();pbLine(2);
+ cx.save();cx.clip();ell(x-10,y-14,46,10,PBS);cx.restore();
+ for(const[fx,fy]of[[-40,-48],[-26,-44],[-10,-52],[6,-48],[-34,-30],[-14,-28],[10,-34],[20,-46]]){cx.beginPath();cx.moveTo(x+fx,y+fy);cx.quadraticCurveTo(x+fx+3,y+fy+3,x+fx+2,y+fy+7);pbLine(1.1,PBF)}
+ leg(-42,1,PBC);leg(8,1,PBC);
+ const hy=y-46+Math.abs(sw)*2;
+ cx.beginPath();cx.moveTo(x+20,y-56);cx.quadraticCurveTo(x+40,hy-14,x+50,hy-6);cx.lineTo(x+54,hy+10);cx.quadraticCurveTo(x+40,y-26,x+28,y-24);cx.closePath();cx.fillStyle=PBC;cx.fill();pbLine(2);
+ pbOc(x+46,hy-13,4.5,PBC,1.6);
+ cx.beginPath();cx.moveTo(x+42,hy-8);cx.quadraticCurveTo(x+52,hy-16,x+64,hy-8);cx.quadraticCurveTo(x+76,hy-2,x+76,hy+4);cx.quadraticCurveTo(x+74,hy+10,x+62,hy+11);cx.quadraticCurveTo(x+46,hy+12,x+42,hy+4);cx.closePath();cx.fillStyle=PBC;cx.fill();pbLine(2);
+ cx.beginPath();cx.moveTo(x+71,hy-2);cx.quadraticCurveTo(x+78,hy-2,x+77,hy+3);cx.quadraticCurveTo(x+72,hy+5,x+70,hy+2);cx.closePath();cx.fillStyle=PBK;cx.fill();
+ cx.beginPath();cx.moveTo(x+70,hy+6);cx.quadraticCurveTo(x+66,hy+9,x+60,hy+7);pbLine(1.5);pbEye(x+57,hy-4,2.4);
+ for(let i=0;i<3;i++){const a=((T*.8)+i/3)%1;cx.globalAlpha=(1-a)*.7;circ(x+82+a*26,hy+2-a*10,3+a*7,'#ffffff');cx.globalAlpha=1}}
+function pbHugBody(ex,ey){const ear=7;cx.save();cx.translate(ex,ey);
+ pbFluff(0,-54,30,50,PBC,20,2,3);ell(0,-46,19,32,PBS);
+ for(const[fx,fy]of[[-14,-80],[10,-74],[-8,-40],[14,-46],[0,-62]]){cx.beginPath();cx.moveTo(fx,fy);cx.quadraticCurveTo(fx+3,fy+3,fx+2,fy+7);pbLine(1.1,PBF)}
+ for(const s of[-1,1]){pbOe(s*16,-6,12,8,PBC);for(let i=0;i<3;i++)circ(s*16-4+i*4,-3,1.6,PBP)}
+ for(const s of[-1,1]){pbOc(s*(12+ear*.5),-130-ear*.3,ear,PBC,1.8);circ(s*(12+ear*.5),-130-ear*.3,ear*.52,'#f0d4dc')}
+ cx.beginPath();cx.moveTo(-18,-118);cx.quadraticCurveTo(-18,-138,0,-138);cx.quadraticCurveTo(18,-138,18,-118);cx.quadraticCurveTo(16,-100,0,-96);cx.quadraticCurveTo(-16,-100,-18,-118);cx.closePath();cx.fillStyle=PBC;cx.fill();pbLine(2);
+ ell(0,-104,9,7,PBS);cx.beginPath();cx.moveTo(-5,-110);cx.quadraticCurveTo(0,-113,5,-110);cx.quadraticCurveTo(0,-105,-5,-110);cx.fillStyle=PBK;cx.fill();
+ pbEye(-7,-121,2.6);pbEye(7,-121,2.6);circ(-12,-108,3.6,'rgba(255,140,170,.45)');circ(12,-108,3.6,'rgba(255,140,170,.45)');cx.beginPath();cx.arc(0,-103,4,.2,Math.PI-.2);pbLine(1.5);
+ cx.restore()}
+function pbSeg(ax,ay,bx,by,w){const ln=Math.hypot(bx-ax,by-ay);cx.save();cx.translate((ax+bx)/2,(ay+by)/2);cx.rotate(Math.atan2(by-ay,bx-ax));cx.beginPath();cx.ellipse(0,0,ln/2+w*.6,w,0,0,7);cx.fillStyle=PBC;cx.fill();cx.strokeStyle=PBA;cx.lineWidth=1.4;cx.stroke();cx.restore()}
+function pbHugArms(ex,ey,k){const L=(a,b)=>a+(b-a)*k,sh=-80;
+ for(const s of[-1,1]){const sx=ex+s*24,sy=ey+sh,elx=ex+s*L(46,33),ely=ey-L(86-(sh+74)*.67,46-(sh+74)*.33),hx=ex+s*L(52,8),hy=ey-L(110,20);
+  pbSeg(sx,sy,elx,ely,9.5);pbSeg(elx,ely,hx,hy,8.5);circ(elx,ely,8.6,PBC);pbOc(hx,hy,8.5,PBC,1.2,PBA);
+  if(k<.5){circ(hx,hy+1.5,3.6,PBP);for(let i=-1;i<=1;i++)circ(hx+i*3.6,hy-4,1.5,PBP)}else for(let i=-1;i<=1;i++){cx.beginPath();cx.moveTo(hx+i*3.5,hy+5);cx.lineTo(hx+i*3.8,hy+8);pbLine(1.1,PBA)}}}
+function drawBear(){if(!BEAR)return;const x=BEAR.x-cam,y=BEAR.y;if(x<-120||x>W+120)return;
+ if(BEAR.hug){pbHugBody(E.x-cam+6,E.y);return}
+ pbWalk(x,y,Math.sin(BEAR.walk),y<GY-2)}
 function drawBearFront(){if(!BEAR||!BEAR.hug)return;const ex=E.x-cam+6,ey=E.y,k=Math.min(1,(performance.now()-BEAR.hug)/400);
- for(const s of[-1,1]){const sx=ex+s*30,sy=ey-62,hx=lerp(ex+s*56,ex+s*9,k),hy=lerp(ey-90,ey-20,k),ln=Math.hypot(hx-sx,hy-sy);cx.save();cx.translate((sx+hx)/2,(sy+hy)/2);cx.rotate(Math.atan2(hy-sy,hx-sx));cx.beginPath();cx.ellipse(0,0,ln/2+8,9,0,0,7);cx.fillStyle='#f6f9fc';cx.fill();bearOutline();cx.restore();circ(hx,hy,8,'#f6f9fc')}
+ pbHugArms(ex,ey,k);
  const t=(performance.now()-BEAR.hug)/1000;for(let i=0;i<3;i++){const a=(t*1.2+i/3)%1;cx.globalAlpha=1-a;cx.fillStyle='#e2283a';cx.font='800 20px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText('♥',ex-20+i*20,ey-150-a*40);cx.globalAlpha=1}}
 function heartP(x,y,s,fill){cx.beginPath();cx.moveTo(x,y+s*.9);cx.bezierCurveTo(x-s*1.4,y,x-s*.9,y-s*1.1,x,y-s*.35);cx.bezierCurveTo(x+s*.9,y-s*1.1,x+s*1.4,y,x,y+s*.9);cx.closePath();
  if(fill){cx.fillStyle=fill;cx.fill()}else{cx.strokeStyle='#b9c6d3';cx.lineWidth=2;cx.stroke()}}
 function hatP(x,y){tri(x-9,y+6,x+9,y+6,x+5,y-11,'#e2283a');circ(x+5,y-11,3.5,'#fff');rr(x-11,y+3,22,6,3,'#fff')}
 function bigMsg(txt,a){cx.globalAlpha=a;cx.font='800 30px "Baloo 2",sans-serif';cx.textAlign='center';cx.textBaseline='middle';const w=cx.measureText(txt).width+44;
  rr(W/2-w/2,H*.42-26,w,52,26,'rgba(255,255,255,.94)');cx.strokeStyle='#e2283a';cx.lineWidth=3;cx.stroke();cx.fillStyle='#17406b';cx.fillText(txt,W/2,H*.42+2);cx.globalAlpha=1}
-function diffHud(){const D=dfD();if(!D.lives||state==='menu')return;const x=10+insL,y=56+insT,n=D.rescues||0;
- if(!RACE){const w=(n?n*24+16:0)+64;pill(x,y,w,'rgba(255,255,255,.92)');
+function diffHud(){const D=dfD();if(!D.lives||state==='menu')return;const x=10+insL,y=56+insT,n=ARCON?(D.rescues||HEARTS?3:0):(D.rescues||0),LV2=ARCON;
+ if(!RACE&&(n||LV2)){const w=(n?n*24+16:0)+(LV2?64:0)-(LV2?0:12);pill(x,y,w,'rgba(255,255,255,.92)');
  for(let i=0;i<n;i++)heartP(x+20+i*24,y+19,9,i<HEARTS?'#e2283a':null);
- const hx=x+(n?n*24+22:22);if(n){cx.fillStyle='rgba(23,64,107,.2)';cx.fillRect(hx-12,y+8,2,22)}
- hatP(hx+4,y+19);cx.fillStyle='#17406b';cx.font='800 22px "Baloo 2",sans-serif';cx.textAlign='left';cx.textBaseline='middle';cx.fillText('× '+DF.lives,hx+18,y+21)}
+ const hx=x+(n?n*24+22:22);if(n&&LV2){cx.fillStyle='rgba(23,64,107,.2)';cx.fillRect(hx-12,y+8,2,22)}
+ if(LV2){hatP(hx+4,y+19);cx.fillStyle='#17406b';cx.font='800 22px "Baloo 2",sans-serif';cx.textAlign='left';cx.textBaseline='middle';cx.fillText('× '+(ARC?ARC.lives:0),hx+18,y+21)}}
  if(BEAR&&BEAR.go&&!BEAR.hug&&BEAR.x<cam-40){const a=.6+.4*Math.sin(T*8),by=H*.62;cx.globalAlpha=a;circ(insL+24,by,18,'#fff');cx.strokeStyle='#e2283a';cx.lineWidth=3;cx.beginPath();cx.arc(insL+24,by,18,0,7);cx.stroke();
   circ(insL+16,by-12,5,'#f6f9fc');circ(insL+32,by-12,5,'#f6f9fc');circ(insL+24,by,11,'#f6f9fc');circ(insL+20,by-3,1.8,'#1c2430');circ(insL+28,by-3,1.8,'#1c2430');circ(insL+24,by+3,2.6,'#1c2430');cx.globalAlpha=1}
  if(LMSG&&T-LMSG.t<1.6)bigMsg(LMSG.txt,Math.min(1,(1.6-(T-LMSG.t))*3));
@@ -3414,7 +3482,7 @@ function openDiffPop(){const row=$('dpRow'),draw=()=>{row.innerHTML='';for(const
  draw();$('start').hidden=true;$('diffp').hidden=false;$('dpok').onclick=e=>{e.stopPropagation();$('diffp').hidden=true;$('start').hidden=false;updDiffBtn();try{renderDiff()}catch(_){}}}
 function renderDiff(){const row=$('diffRow');row.innerHTML='';for(const k of DORD){const b=document.createElement('button');b.textContent=DIFF[k].name;if(k===DF.d)b.className='sel';
   b.onclick=e=>{e.stopPropagation();setDiff(k);tone(784,.08,'triangle',.08);renderDiff()};row.appendChild(b)}
- dfCheck();const D=dfD();$('diffInfo').textContent=D.info+(D.lives&&!D.bear?' Lives now: '+DF.lives+', continues: '+DF.cont+'.':'')+(DF.lock>Date.now()?' Resting until '+new Date(DF.lock).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.':'')}
+ dfCheck();const D=dfD();$('diffInfo').textContent=D.info}
 $('setBtn').addEventListener('click',renderDiff);
 (()=>{const want=()=>('DELETE '+PNAME0()).toUpperCase().replace(/\s+/g,' ').trim();
  const reset=()=>{$('setMain').hidden=false;$('delBox').hidden=true;$('delIn').value='';$('delGo').disabled=true};
@@ -3425,9 +3493,9 @@ $('setBtn').addEventListener('click',renderDiff);
  $('delOpen').onclick=()=>{if(PROFS.length<2)return;$('setMain').hidden=true;$('delBox').hidden=false;$('delWord').textContent=want();$('delIn').focus()};
  $('delIn').oninput=()=>{$('delGo').disabled=$('delIn').value.toUpperCase().replace(/\s+/g,' ').trim()!==want()};
  $('mecancel').onclick=()=>{let nw=0;try{nw=sessionStorage.getItem('elwynNewC')}catch(e){}
-  if(nw&&PROFS.length>1){try{sessionStorage.removeItem('elwynNewC');for(const k of['elwynChar','elwynDeer','elwynMe','elwynPets','elwynSave','elwynTree','elwynDiff','elwynSanta'])localStorage.removeItem(PK(k));const left=PROFS.filter(q=>q.id!==PID);localStorage.setItem('elwynProfs',JSON.stringify(left));localStorage.setItem('elwynCur',String(left[0].id));sessionStorage.removeItem('elwynPicked')}catch(e){}location.reload();return}
+  if(nw&&PROFS.length>1){try{sessionStorage.removeItem('elwynNewC');for(const k of['elwynChar','elwynDeer','elwynMe','elwynPets','elwynSave','elwynTree','elwynDiff','elwynSanta','elwynArc','elwynArcBest'])localStorage.removeItem(PK(k));const left=PROFS.filter(q=>q.id!==PID);localStorage.setItem('elwynProfs',JSON.stringify(left));localStorage.setItem('elwynCur',String(left[0].id));sessionStorage.removeItem('elwynPicked')}catch(e){}location.reload();return}
   try{if(ME0)Object.assign(ME,JSON.parse(ME0))}catch(e){}try{mkPEC()}catch(e){}$('mep').hidden=true;$('start').hidden=false};
- $('delGo').onclick=()=>{if($('delGo').disabled||PROFS.length<2)return;try{for(const k of['elwynChar','elwynDeer','elwynMe','elwynPets','elwynSave','elwynTree','elwynDiff','elwynSanta'])localStorage.removeItem(PK(k));const left=PROFS.filter(q=>q.id!==PID);localStorage.setItem('elwynProfs',JSON.stringify(left));localStorage.setItem('elwynCur',String(left[0].id));sessionStorage.removeItem('elwynPicked')}catch(e){}location.reload()};
+ $('delGo').onclick=()=>{if($('delGo').disabled||PROFS.length<2)return;try{for(const k of['elwynChar','elwynDeer','elwynMe','elwynPets','elwynSave','elwynTree','elwynDiff','elwynSanta','elwynArc','elwynArcBest'])localStorage.removeItem(PK(k));const left=PROFS.filter(q=>q.id!==PID);localStorage.setItem('elwynProfs',JSON.stringify(left));localStorage.setItem('elwynCur',String(left[0].id));sessionStorage.removeItem('elwynPicked')}catch(e){}location.reload()};
 })();
 /* ---------- race mode (v14) ----------
    All the race numbers live in RSET. f = racer speed (1 = as fast as the player walks),
@@ -3470,7 +3538,7 @@ function raceMenu(){RACE=null;PETS=[];state='menu';settleE();document.body.class
  $('rlvls').innerHTML=html;$('racep').hidden=false}
 function raceGo(i){RACE={li:i,vs:rVs(),go:0,pf:0};$('racep').hidden=true;start(i)}
 /* rest time still applies in a race, lives don't */
-function raceGate(){dfCheck();if(dfD().lives&&DF.lock>Date.now()){RACE=null;showRest();return false}return true}
+function raceGate(){return true;dfCheck();if(dfD().lives&&DF.lock>Date.now()){RACE=null;showRest();return false}return true}
 
 /* ---------- racers ---------- */
 function raceInit(){$('rskip').hidden=true;$('sCanes').hidden=$('sFriends').hidden=$('sLife').hidden=false;if(!RACE){$('menu').textContent='Choose a level';return}
@@ -3594,6 +3662,8 @@ function drawFinish(){if(!RACE||CLIMB)return;const fx=GIANT-26-cam;if(fx<-120||f
  cx.font='800 18px "Baloo 2",sans-serif';cx.textAlign='center';cx.textBaseline='middle';rr(fx-38,GY-122,76,24,8,'#e2283a');cx.fillStyle='#fff';cx.fillText('FINISH',fx,GY-109);
 }
 $('raceBtn').addEventListener('click',e=>{e.stopPropagation();ac();tone(784,.08,'triangle',.08);raceMenu()});
+$('storyBtn').addEventListener('click',e=>{e.stopPropagation();ac();tone(784,.08,'triangle',.08);const b=$('storyBox');b.hidden=!b.hidden;$('storyBtn').classList.toggle('on',!b.hidden);if(!b.hidden)b.scrollIntoView({behavior:'smooth',block:'start'})});
+$('arcBtn').addEventListener('click',e=>{e.stopPropagation();ac();tone(784,.08,'triangle',.08);openArc()});
 $('diffBtn').addEventListener('click',e=>{e.stopPropagation();ac();tone(784,.08,'triangle',.08);openDiffPop()});
 $('raceBack').addEventListener('click',()=>{$('racep').hidden=true;renderMenu();$('start').hidden=false;state='menu'});
 $('rlvls').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.classList.contains('lvlock'))return;raceGo(+b.dataset.i)});
