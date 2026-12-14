@@ -1982,7 +1982,7 @@ function decoIcon(k,v){const sv=b=>'<svg viewBox="0 0 40 40" width="34" height="
 function openDeco(){DEC.phase=1;state='deco';E.vx=0;const box=$('decoRows');box.innerHTML='';const ch=DEC.ch;
  for(const[k,l]of[['b','Baubles'],['ti','Tinsel'],['li','Lights'],['top','On top']]){const row=document.createElement('div');row.className='drow';row.innerHTML='<b>'+l+'</b>';DOPT[k].forEach(o=>{const bt=document.createElement('button');bt.innerHTML=decoIcon(k,o[0])+o[1];if(ch[k]===o[0])bt.className='sel';bt.onclick=()=>{ch[k]=o[0];row.querySelectorAll('button').forEach(x=>x.className='');bt.className='sel';tone(784,.08,'triangle',.08)};row.appendChild(bt)});box.appendChild(row)}
  say(E,"The tree's bare! Let's decorate it!",2.4);$('decop').hidden=false}
-$('decook').addEventListener('click',()=>{$('decop').hidden=true;try{localStorage.setItem(PK('elwynTree'),JSON.stringify(DEC.ch))}catch(e){}DEC.phase=2;DEC.t0=T;DEC.n=Math.max(8,Math.min(20,got));DEC.sh=0;renderMenu();sfx.hi()});
+$('decook').addEventListener('click',()=>{$('decop').hidden=true;try{localStorage.setItem(PK('elwynTree'),JSON.stringify(DEC.ch))}catch(e){}DEC.phase=2;DEC.t0=T;DEC.n=Math.max(8,Math.min(20,got));DEC.sh=0;{const a=ARCON;renderMenu();ARCON=a}sfx.hi()});
 function decoStep(){if(DEC.phase!==2)return;const u=T-DEC.t0,nb=Math.min(DEC.n,Math.floor(u/.28));if(nb>DEC.sh){DEC.sh=nb;tone(1318+(nb%5)*110,.12,'sine',.07);tone(2637,.06,'sine',.02)}
  const tb=DEC.n*.28+.3;if(u>tb&&!DEC.s1){DEC.s1=1;noise(.25,.06)}if(u>tb+.6&&!DEC.s2){DEC.s2=1;tone(1568,.3,'triangle',.08);burst(GIANT+32,GY-292,['#ffd34d','#fff'],20,140)}
  if(u>tb+1.2&&!DEC.s3){DEC.s3=1;[523,659,784,1046,1318].forEach((f,i)=>tone(f,.3,'sine',.07,0,i*.09));say(E,'Ooh! Look at it sparkle!',2)}
